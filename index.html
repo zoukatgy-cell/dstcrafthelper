@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#100d16">
+  <meta name="description" content="Помощник по крафту и ресурсам для Don't Starve Together: рецепты, где добыть материалы и готовый план сборки.">
+  <title>CraftBook DST — помощник по крафту и ресурсам</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='88'>🍲</text></svg>">
+  <link rel="stylesheet" href="css/style.css?v=29">
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="page-sweep" id="pageSweep" aria-hidden="true"><span></span></div>
+  <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#recipes">
+        <span class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 64 64" focusable="false">
+            <path d="M32 4c6 4 9 8 9 13a9 9 0 0 1-18 0c0-5 3-9 9-13Z" opacity=".85"/>
+            <path d="M13 25h38a4 4 0 0 1 4 4c0 13-9 25-23 25S9 42 9 29a4 4 0 0 1 4-4Z"/>
+            <path d="M8 25h48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>CraftBook</strong>
+          <span>Don't Starve Together</span>
+        </span>
+      </a>
+
+      <nav class="tabs" aria-label="Разделы сайта">
+        <button type="button" class="tab" data-view="recipes"><span class="item-icon tab-ico" aria-hidden="true"><span class="item-icon-fallback">🍳</span><img src="img/items/crockpot.png" alt="" width="64" height="64" decoding="async" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></span> Рецепты</button>
+        <button type="button" class="tab" data-view="resources"><span class="item-icon tab-ico" aria-hidden="true"><span class="item-icon-fallback">🪨</span><img src="img/items/flint.png" alt="" width="64" height="64" decoding="async" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></span> Ресурсы</button>
+        <button type="button" class="tab" data-view="planner"><span class="item-icon tab-ico" aria-hidden="true"><span class="item-icon-fallback">🧺</span><img src="img/items/backpack.png" alt="" width="64" height="64" decoding="async" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></span> План <span class="nav-badge" id="planBadge" hidden>0</span></button>
+        <button type="button" class="tab" data-view="guides"><span class="item-icon tab-ico" aria-hidden="true"><span class="item-icon-fallback">📖</span><img src="img/items/thulecite.png" alt="" width="64" height="64" decoding="async" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></span> Гайды</button>
+      </nav>
+
+      <button type="button" class="sound-toggle" id="soundToggle" aria-pressed="true" aria-label="Выключить звук" title="Звук включён">
+        <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4Z" fill="currentColor"/><path d="m16 9.5 5 5M21 9.5l-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Рецепты -->
+    <section class="view" id="view-recipes">
+      <div class="hero">
+        <p class="eyebrow">🪓 Выживание начинается с крафта</p>
+        <h1>Помощник по крафту<br><em>Don't Starve Together</em></h1>
+        <p class="hero-sub">Все нужные рецепты, ресурсы и готовый план сборки. Добавьте предметы в план — сайт посчитает, сколько чего добыть.</p>
+        <div class="hero-stats">
+          <span><b id="statRecipes">0</b> <span id="statRecipesWord">рецептов</span></span>
+          <span><b id="statResources">0</b> <span id="statResourcesWord">ресурсов</span></span>
+          <span><b id="statStations">0</b> <span id="statStationsWord">станций</span> крафта</span>
+        </div>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary" data-preset="starter" data-goto-planner><span class="item-icon btn-ico" aria-hidden="true"><span class="item-icon-fallback">🌅</span><img src="img/items/campfire.png" alt="" width="64" height="64" decoding="async" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></span> Собрать стартовый набор</button>
+          <button type="button" class="btn btn-ghost" data-goto="resources"><span class="item-icon btn-ico" aria-hidden="true"><span class="item-icon-fallback">🪨</span><img src="img/items/pickaxe.png" alt="" width="64" height="64" decoding="async" onload="this.previousElementSibling.hidden=true" onerror="this.remove()"></span> Справочник ресурсов</button>
+        </div>
+      </div>
+
+      <h2 class="sr-only">Каталог рецептов</h2>
+
+      <div class="flow" aria-label="Как пользоваться сайтом">
+        <div class="flow-step">
+          <span aria-hidden="true">1</span>
+          <p><b>Найдите рецепт</b><small>Поиск, категория или станция крафта</small></p>
+        </div>
+        <div class="flow-step">
+          <span aria-hidden="true">2</span>
+          <p><b>Добавьте в план</b><small>Кнопка «＋ В план» на карточке</small></p>
+        </div>
+        <div class="flow-step">
+          <span aria-hidden="true">3</span>
+          <p><b>Соберите ресурсы</b><small>Готовый чек-лист с отметками</small></p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <label class="search">
+          <span aria-hidden="true">🔎</span>
+          <input id="recipeSearch" type="search" placeholder="Найти рецепт или ингредиент…" autocomplete="off" aria-label="Поиск рецептов">
+        </label>
+        <label class="select-wrap">
+          <span>Станция</span>
+          <select id="stationFilter" aria-label="Фильтр по станции крафта"></select>
+        </label>
+      </div>
+
+      <div class="chips-rail" data-chip-rail>
+        <button type="button" class="chips-arrow" data-chips-prev aria-label="Предыдущие категории" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="chips" id="recipeChips" role="group" aria-label="Категории рецептов"></div>
+        <button type="button" class="chips-arrow" data-chips-next aria-label="Следующие категории">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="results-bar">
+        <p class="result-count" id="recipeCount" aria-live="polite"></p>
+        <button type="button" class="filter-reset" id="recipeReset" hidden>✕ Сбросить фильтры</button>
+      </div>
+      <div class="grid" id="recipeGrid"></div>
+
+      <div class="empty" id="recipeEmpty" hidden>
+        <div class="empty-icon" aria-hidden="true">🕯️</div>
+        <h3>Ничего не нашлось</h3>
+        <p>Попробуйте другой запрос или сбросьте фильтры категорий.</p>
+      </div>
+    </section>
+
+    <!-- Ресурсы -->
+    <section class="view" id="view-resources" hidden>
+      <div class="page-head">
+        <p class="eyebrow">🪨 Справочник материалов</p>
+        <h1>Ресурсы</h1>
+        <p class="hero-sub">Где искать, чем добывать и восстанавливается ли ресурс. Нажмите на карточку, чтобы увидеть, в каких рецептах он используется.</p>
+      </div>
+
+      <h2 class="sr-only">Список ресурсов</h2>
+
+      <div class="toolbar">
+        <label class="search">
+          <span aria-hidden="true">🔎</span>
+          <input id="resourceSearch" type="search" placeholder="Найти ресурс, например «шёлк»…" autocomplete="off" aria-label="Поиск ресурсов">
+        </label>
+      </div>
+
+      <div class="chips-rail" data-chip-rail>
+        <button type="button" class="chips-arrow" data-chips-prev aria-label="Предыдущие категории" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="chips" id="resourceChips" role="group" aria-label="Категории ресурсов"></div>
+        <button type="button" class="chips-arrow" data-chips-next aria-label="Следующие категории">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <div class="results-bar">
+        <p class="result-count" id="resourceCount" aria-live="polite"></p>
+        <button type="button" class="filter-reset" id="resourceReset" hidden>✕ Сбросить фильтры</button>
+      </div>
+      <div class="grid grid-res" id="resourceGrid"></div>
+
+      <div class="empty" id="resourceEmpty" hidden>
+        <div class="empty-icon" aria-hidden="true">🔍</div>
+        <h3>Ресурс не найден</h3>
+        <p>Попробуйте другое название или сбросьте фильтр категорий.</p>
+      </div>
+    </section>
+
+    <!-- План -->
+    <section class="view" id="view-planner" hidden>
+      <div class="page-head">
+        <p class="eyebrow">🧺 Список сборки</p>
+        <h1>План крафта</h1>
+        <p class="hero-sub">Добавляйте предметы и отмечайте собранные ресурсы. Прогресс сохраняется в браузере.</p>
+      </div>
+      <h2 class="sr-only">Список крафтов и материалов</h2>
+      <div id="plannerBody"></div>
+    </section>
+
+    <!-- Гайды -->
+    <section class="view" id="view-guides" hidden>
+      <div class="page-head">
+        <p class="eyebrow">📖 Коротко о главном</p>
+        <h1>Мини-гайды</h1>
+        <p class="hero-sub">Шесть памяток, которые закрывают самые частые причины смерти в DST.</p>
+      </div>
+      <h2 class="sr-only">Памятки выживания</h2>
+      <div class="guides" id="guidesGrid"></div>
+    </section>
+  </main>
+
+  <footer class="site-foot">
+    <p><b>CraftBook DST</b> — фанатский помощник по крафту и ресурсам. Данные сверены с официальной вики
+      (DST-версии страниц), но игра обновляется — проверяйте рецепты в игре.</p>
+    <p class="foot-small">Don't Starve Together и иконки предметов © Klei Entertainment. Иконки взяты с официальной вики
+      <a class="foot-link" href="https://dontstarve.wiki.gg" target="_blank" rel="noopener noreferrer">dontstarve.wiki.gg</a>.
+      Проект не связан с Klei.</p>
+  </footer>
+
+  <div id="modalRoot" hidden></div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <noscript><p class="noscript">Для работы сайта нужен JavaScript.</p></noscript>
+
+  <script src="js/data.js?v=9"></script>
+  <script src="js/app.js?v=24"></script>
+</body>
+</html>
+

@@ -1,8 +1,0 @@
-page-turn.ogg — звук перелистывания страницы для смены разделов сайта.
-
-Источник: Wikimedia Commons, файл «Turning a page.ogg», автор planish.
-https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg
-Лицензия: общественное достояние (Public domain).
-
-Обработка: вырезан фрагмент 1.42–2.42 с, нормализована громкость,
-приведение к 24 кГц моно и перекодирование в Ogg Vorbis (10 КБ).
